@@ -1,2 +1,2 @@
-image: pizzaro/order-service:3b15c379500d
+image: ghcr.io/pizzaro-org/order-service:sha-15b58db359deb884513a7309d7643d608565cfc1
 secretName: app-order-service
