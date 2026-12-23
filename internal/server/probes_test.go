@@ -1,4 +1,4 @@
-package main
+package server
 
 import (
 	"context"
@@ -38,7 +38,7 @@ func TestHealth(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.method+" "+tt.path, func(t *testing.T) {
 			rec := httptest.NewRecorder()
-			newHandler(db).ServeHTTP(rec, httptest.NewRequest(tt.method, tt.path, nil))
+			probesHandler(db).ServeHTTP(rec, httptest.NewRequest(tt.method, tt.path, nil))
 			if rec.Code != tt.status {
 				t.Fatalf("status = %d, want %d", rec.Code, tt.status)
 			}
@@ -73,7 +73,7 @@ func TestReady(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			db := &fakePinger{err: tt.err}
 			rec := httptest.NewRecorder()
-			newHandler(db).ServeHTTP(rec, httptest.NewRequest(tt.method, "/ready", nil))
+			probesHandler(db).ServeHTTP(rec, httptest.NewRequest(tt.method, "/ready", nil))
 			if rec.Code != tt.status || db.called != tt.called {
 				t.Fatalf("status = %d, ping called = %v", rec.Code, db.called)
 			}

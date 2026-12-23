@@ -1,4 +1,4 @@
-package main
+package orders
 
 import (
 	"database/sql"
@@ -12,7 +12,7 @@ import (
 
 func TestReadOrdersMethods(t *testing.T) {
 	mux := http.NewServeMux()
-	registerOrders(mux, nil)
+	Register(mux, nil)
 	for _, path := range []string{"/api/orders", "/api/orders/123456"} {
 		rec := httptest.NewRecorder()
 		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodDelete, path, nil))
@@ -50,7 +50,7 @@ func TestReadOrdersPostgres(t *testing.T) {
 		}
 	}
 	mux := http.NewServeMux()
-	registerOrders(mux, db)
+	Register(mux, db)
 	for _, tt := range []struct {
 		path        string
 		page, count int

@@ -1,4 +1,4 @@
-package main
+package orders
 
 import (
 	"database/sql"
@@ -12,7 +12,7 @@ import (
 
 func TestUpdateOrderInvalid(t *testing.T) {
 	mux := http.NewServeMux()
-	registerOrders(mux, nil)
+	Register(mux, nil)
 	for _, body := range []string{"{", "{}", `{"status":"unknown"}`, `{"status":"Принято"} {}`} {
 		rec := httptest.NewRecorder()
 		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPatch, "/api/orders/123456", strings.NewReader(body)))
@@ -48,7 +48,7 @@ func TestUpdateOrderPostgres(t *testing.T) {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
-	registerOrders(mux, db)
+	Register(mux, db)
 	for _, status := range []string{"Готовится", "Доставляется", "Доставлено", "Принято"} {
 		body, err := json.Marshal(map[string]string{"status": status})
 		if err != nil {

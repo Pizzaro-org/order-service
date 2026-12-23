@@ -1,4 +1,4 @@
-package main
+package orders
 
 import (
 	"crypto/rand"
@@ -41,7 +41,7 @@ func (o createOrderRequest) valid() bool {
 		len(o.Items) > 0 && o.Total > 0
 }
 
-func registerOrders(mux *http.ServeMux, db *sql.DB) {
+func Register(mux *http.ServeMux, db *sql.DB) {
 	mux.HandleFunc("/api/orders/", func(w http.ResponseWriter, r *http.Request) {
 		getOrder(w, r, db)
 	})

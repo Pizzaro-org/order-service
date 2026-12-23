@@ -1,4 +1,4 @@
-package main
+package orders
 
 import (
 	"database/sql"
@@ -15,7 +15,7 @@ const validOrder = `{"customerName":"Анна","phone":"+79991234567","address":
 
 func TestCreateOrderInvalid(t *testing.T) {
 	mux := http.NewServeMux()
-	registerOrders(mux, nil)
+	Register(mux, nil)
 	for _, tt := range []struct {
 		name   string
 		method string
@@ -61,7 +61,7 @@ func TestCreateOrderPostgres(t *testing.T) {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
-	registerOrders(mux, db)
+	Register(mux, db)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/orders", strings.NewReader(validOrder)))
 	if rec.Code != http.StatusCreated {
