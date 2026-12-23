@@ -89,8 +89,12 @@ func getOrder(w http.ResponseWriter, r *http.Request, db *sql.DB) {
 		http.NotFound(w, r)
 		return
 	}
+	if r.Method == http.MethodPatch {
+		updateOrderStatus(w, r, db, id)
+		return
+	}
 	if r.Method != http.MethodGet {
-		w.Header().Set("Allow", http.MethodGet)
+		w.Header().Set("Allow", "GET, PATCH")
 		writeOrderError(w, http.StatusMethodNotAllowed, "Method Not Allowed")
 		return
 	}
