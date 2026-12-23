@@ -22,7 +22,7 @@ func TestCreateOrderInvalid(t *testing.T) {
 		body   string
 		status int
 	}{
-		{"method", http.MethodGet, "", http.StatusMethodNotAllowed},
+		{"method", http.MethodPut, "", http.StatusMethodNotAllowed},
 		{"malformed", http.MethodPost, "{", http.StatusBadRequest},
 		{"empty", http.MethodPost, "{}", http.StatusBadRequest},
 		{"trailing", http.MethodPost, validOrder + " {}", http.StatusBadRequest},

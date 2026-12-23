@@ -25,9 +25,9 @@ type createOrderRequest struct {
 func (o createOrderRequest) valid() bool {
 	for _, raw := range o.Items {
 		var item struct {
-			Name string `json:"name"`
-			Count int `json:"count"`
-			Cost float64 `json:"cost"`
+			Name  string  `json:"name"`
+			Count int     `json:"count"`
+			Cost  float64 `json:"cost"`
 		}
 		if json.Unmarshal(raw, &item) != nil || strings.TrimSpace(item.Name) == "" || item.Count <= 0 || item.Cost <= 0 {
 			return false
@@ -42,9 +42,16 @@ func (o createOrderRequest) valid() bool {
 }
 
 func registerOrders(mux *http.ServeMux, db *sql.DB) {
+	mux.HandleFunc("/api/orders/", func(w http.ResponseWriter, r *http.Request) {
+		getOrder(w, r, db)
+	})
 	mux.HandleFunc("/api/orders", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			listOrders(w, r, db)
+			return
+		}
 		if r.Method != http.MethodPost {
-			w.Header().Set("Allow", http.MethodPost)
+			w.Header().Set("Allow", "GET, POST")
 			writeOrderError(w, http.StatusMethodNotAllowed, "Method Not Allowed")
 			return
 		}
