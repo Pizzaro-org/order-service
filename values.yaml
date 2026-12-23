@@ -1,0 +1,2 @@
+image: pizzaro/order-service:3b15c379500d
+secretName: app-order-service
